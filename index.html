@@ -7,16 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style id="estilos-dinamicos"></style>
 </head>
 <body>
-    <header>
-        <img src="logo.png.png" alt="Logo Óptica Guzmán" class="logo-marca">
-        <h1>Óptica Guzmán</h1>
-        <p class="subtitulo-catalogo">Catálogo Online</p>
-    </header>
-    
     <!-- Filtros Combinados Divididos por Categoría -->
     <div class="area-catalogacion">
         <div class="grupo-filtros">
@@ -45,22 +38,15 @@
             <div class="modal-pie">
                 <span id="modalTitulo" class="modal-titulo"></span>
                 <a id="modalWhatsapp" href="#" target="_blank" class="btn-consultar-modal">
-                    <i class="fab fa-whatsapp"></i> Consultar por este modelo
+                    Consultar por WhatsApp
                 </a>
             </div>
         </div>
     </div>
-    
-    <!-- Botones Flotantes de Contacto en Pantalla -->
-    <div class="botones-flotantes">
-        <a href="https://wa.me/59899105946?text=¡Hola,%20Óptica%20Guzmán!%20Estoy%20viendo%20el%20catálogo%20y%20me%20gustaría%20hacer%20una%20consulta." target="_blank" class="boton-flotante" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-        <a href="https://www.instagram.com/guzmanoptica/" target="_blank" class="boton-flotante" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://maps.app.goo.gl/i32mzDoAvDJ5qe327" target="_blank" class="boton-flotante" title="Ubicación Google Maps"><i class="fas fa-map-marker-alt"></i></a>
-    </div>
 
     <footer>
         <p class="texto-institucional">Sujeto a disponibilidad de stock. Consultas directas vía canales oficiales.</p>
-        <p class="texto-institucional" style="margin-top: 8px;">&copy; 2026 Óptica Guzmán. Todos los derechos reservados.</p>
+        <p class="texto-institucional" style="margin-top: 6px;">&copy; 2026 Óptica Guzmán. Todos los derechos reservados.</p>
     </footer>
 
     <script src="configuracion.js"></script>
@@ -79,37 +65,9 @@
                 text-align: center; 
                 color: #bf2222; 
             }
-
-            header { 
-                background: #ffffff; 
-                padding: 30px 20px 22px 20px; 
-                border-bottom: 1px solid #ececec; 
-            }
-            .logo-marca { 
-                max-height: 85px; 
-                width: auto; 
-                margin: 0 auto 12px auto; 
-                display: block; 
-            }
-            header h1 { 
-                margin: 0 0 6px 0; 
-                font-size: clamp(1.8rem, 4vw, 2.6rem); 
-                text-transform: uppercase; 
-                letter-spacing: 2px; 
-                color: #bf2222; 
-                font-weight: 900; 
-            }
-            .subtitulo-catalogo { 
-                margin: 0; 
-                color: #666666; 
-                font-size: 0.9rem; 
-                text-transform: uppercase; 
-                letter-spacing: 3px; 
-                font-weight: 600; 
-            }
             
             .area-catalogacion { 
-                margin: 24px auto 15px auto; 
+                margin: 15px auto 15px auto; 
                 padding: 0 15px;
                 display: flex; 
                 flex-direction: column; 
@@ -166,13 +124,12 @@
                 letter-spacing: 0.5px;
             }
             
-            /* Grilla Responsiva: 4 columnas en PC, 2 columnas prolijas en Celular */
             .grilla-catalogo { 
                 display: grid; 
                 grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
                 gap: 20px; 
                 max-width: 1280px; 
-                margin: 20px auto 40px auto; 
+                margin: 20px auto 30px auto; 
                 padding: 0 20px; 
             }
             .celda-armazon { 
@@ -230,7 +187,6 @@
                 font-weight: 600;
             }
             
-            /* Modal Ampliado */
             .modal-visor { 
                 display: none; 
                 position: fixed; 
@@ -308,10 +264,10 @@
             footer { 
                 background-color: #ffffff; 
                 color: #bf2222; 
-                padding: 30px 20px; 
+                padding: 24px 20px; 
                 text-align: center; 
                 border-top: 1px solid #ececec; 
-                margin-top: 40px; 
+                margin-top: 20px; 
             }
             .texto-institucional { 
                 font-size: 0.8rem; 
@@ -321,35 +277,6 @@
                 font-weight: 400; 
             }
 
-            .botones-flotantes { 
-                position: fixed; 
-                bottom: 18px; 
-                right: 18px; 
-                display: flex; 
-                flex-direction: column; 
-                gap: 10px; 
-                z-index: 999; 
-            }
-            .boton-flotante { 
-                width: 46px; 
-                height: 46px; 
-                border-radius: 50%; 
-                display: flex; 
-                align-items: center; 
-                justify-content: center; 
-                color: #ffffff !important; 
-                background-color: #bf2222; 
-                text-decoration: none; 
-                font-size: 20px; 
-                box-shadow: 0 4px 10px rgba(0,0,0,0.18); 
-                transition: transform 0.2s; 
-            }
-            .boton-flotante:hover { 
-                transform: scale(1.08); 
-                filter: brightness(1.15); 
-            }
-
-            /* Ajustes específicos para Celular */
             @media (max-width: 600px) {
                 .grilla-catalogo {
                     grid-template-columns: repeat(2, 1fr);
@@ -369,24 +296,17 @@
                     padding: 6px 12px;
                     font-size: 0.72rem;
                 }
-                .botones-flotantes {
-                    bottom: 12px;
-                    right: 12px;
-                    gap: 8px;
-                }
-                .boton-flotante {
-                    width: 42px;
-                    height: 42px;
-                    font-size: 18px;
-                }
             }
         `;
 
         const contenedor = document.getElementById('contenedor-muestrario');
         const contadorEl = document.getElementById('contador-resultados');
 
+        function avisarAltura() {
+            window.parent.postMessage({ alturaCatalogo: document.body.scrollHeight }, '*');
+        }
+
         function obtenerNombreLimpio(rutaArchivo) {
-            // Convierte "receta/RECETA 76.jpg" en "RECETA 76"
             return rutaArchivo.split('/').pop().replace(/\.[^/.]+$/, "");
         }
 
@@ -410,6 +330,7 @@
 
             if (lista.length === 0) {
                 contenedor.innerHTML = `<p style="grid-column: 1 / -1; color: #666; padding: 30px 0;">No hay modelos disponibles con esa combinación de filtros.</p>`;
+                setTimeout(avisarAltura, 100);
                 return;
             }
 
@@ -419,7 +340,7 @@
                 celda.className = 'celda-armazon';
                 celda.innerHTML = `
                     <div class="visor-imagen" onclick="abrirModal('${item.archivo}', '${nombreModelo}', '${item.material}')">
-                        <img src="${item.archivo}" alt="${nombreModelo}" loading="lazy">
+                        <img src="${item.archivo}" alt="${nombreModelo}" loading="lazy" onload="avisarAltura()">
                     </div>
                     <div class="info-armazon">
                         <div class="especificaciones-armazon">${nombreModelo}</div>
@@ -428,6 +349,7 @@
                 `;
                 contenedor.appendChild(celda);
             });
+            setTimeout(avisarAltura, 150);
         }
 
         let tipoSeleccionado = 'todos';
@@ -457,6 +379,7 @@
         }
 
         renderizarMuestrario(todosLosArmazones);
+        window.addEventListener('resize', avisarAltura);
     </script>
 </body>
 </html>
