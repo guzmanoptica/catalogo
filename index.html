@@ -6,17 +6,15 @@
     <title>Óptica Guzmán - Catálogo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
-    <!-- Biblioteca de íconos profesionales -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style id="estilos-dinamicos"></style>
 </head>
 <body>
     <header>
-        <!-- Tu logo centrado y con un tamaño prolijo -->
-        <img src="logo.png.png" alt="Logo Óptica Guzmán" style="max-height: 120px; width: auto; margin: 0 auto 20px auto; display: block;">
+        <img src="logo.png.png" alt="Logo Óptica Guzmán" class="logo-marca">
         <h1>Óptica Guzmán</h1>
-        <p>Catálogo</p>
+        <p class="subtitulo-catalogo">Catálogo Online</p>
     </header>
     
     <!-- Filtros Combinados Divididos por Categoría -->
@@ -27,18 +25,31 @@
             <button class="filtro-tipo" onclick="filtrarTipo('sol', this)">Lentes de Sol</button>
             <button class="filtro-tipo" onclick="filtrarTipo('receta', this)">Lentes de Receta</button>
         </div>
-        <div class="grupo-filtros" style="margin-top: 12px;">
+        <div class="grupo-filtros">
             <span class="etiqueta-filtro">Material:</span>
             <button class="filtro-material seleccionado" onclick="filtrarMaterial('todos', this)">Todos los materiales</button>
             <button class="filtro-material" onclick="filtrarMaterial('acetato', this)">Acetato</button>
             <button class="filtro-material" onclick="filtrarMaterial('metal', this)">Metal</button>
             <button class="filtro-material" onclick="filtrarMaterial('combinado', this)">Combinado</button>
         </div>
+        <div id="contador-resultados" class="contador-resultados"></div>
     </div>
 
     <div class="grilla-catalogo" id="contenedor-muestrario"></div>
     
-    <div id="visorModal" class="modal-visor" onclick="this.style.display='none'"><img class="modal-imagen" id="imagenAmpliada"></div>
+    <!-- Visor Ampliado con Botón de Consulta Directa -->
+    <div id="visorModal" class="modal-visor" onclick="cerrarModal(event)">
+        <div class="modal-contenido">
+            <button class="cerrar-modal" onclick="document.getElementById('visorModal').style.display='none'">&times;</button>
+            <img class="modal-imagen" id="imagenAmpliada" alt="Vista ampliada">
+            <div class="modal-pie">
+                <span id="modalTitulo" class="modal-titulo"></span>
+                <a id="modalWhatsapp" href="#" target="_blank" class="btn-consultar-modal">
+                    <i class="fab fa-whatsapp"></i> Consultar por este modelo
+                </a>
+            </div>
+        </div>
+    </div>
     
     <!-- Botones Flotantes de Contacto en Pantalla -->
     <div class="botones-flotantes">
@@ -49,60 +60,376 @@
 
     <footer>
         <p class="texto-institucional">Sujeto a disponibilidad de stock. Consultas directas vía canales oficiales.</p>
-        <p class="texto-institucional" style="margin-top: 10px;">&copy; 2026 Óptica Guzmán. Todos los derechos reservados.</p>
+        <p class="texto-institucional" style="margin-top: 8px;">&copy; 2026 Óptica Guzmán. Todos los derechos reservados.</p>
     </footer>
 
-    <!-- Conexión segura con tus módulos independientes -->
     <script src="configuracion.js"></script>
     <script src="lista.js"></script>
     
     <script>
-        // Aplicamos el diseño de marca obligatorio inyectando tus parámetros estéticos
         document.getElementById('estilos-dinamicos').innerHTML = `
-            body { font-family: ${configuracionMarca.tipoLetra}; background: #ffffff; margin: 0; padding: 0; text-align: center; color: #bf2222; }
-            header { background: #ffffff; padding: 50px 20px 30px 20px; border-bottom: 1px solid #e5e5e5; }
-            header h1 { margin: 0 0 12px 0; font-size: 3.2rem; text-transform: uppercase; letter-spacing: 2px; color: #bf2222; font-weight: 900; }
-            header p { margin: 0; color: #bf2222; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 3px; font-weight: 400; }
-            
-            .area-catalogacion { margin: 35px 20px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-            .grupo-filtros { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
-            .etiqueta-filtro { font-family: ${configuracionMarca.tipoLetra}; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #bf2222; margin-right: 5px; }
-            
-            .filtro-tipo, .filtro-material { font-family: ${configuracionMarca.tipoLetra}; background: #ffffff; border: 1px solid #e5e5e5; padding: 8px 16px; cursor: pointer; border-radius: 4px; font-weight: 400; font-size: 0.8rem; transition: all 0.2s; text-transform: uppercase; color: #bf2222; letter-spacing: 0.5px; }
-            .filtro-tipo.seleccionado, .filtro-tipo:hover, .filtro-material.seleccionado, .filtro-material:hover { background: #bf2222; color: #ffffff; border-color: #bf2222; font-weight: 900; }
-            
-            .grilla-catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; max-width: 1200px; margin: 30px auto; padding: 0 20px; }
-            .celda-armazon { background: #ffffff; border: 1px solid #f0f0f0; padding: 25px; text-align: center; border-radius: 4px; }
-            .visor-imagen img { max-width: 100%; height: 160px; object-fit: contain; cursor: zoom-in; }
-            
-            .especificaciones-armazon { margin-top: 15px; font-size: 0.8rem; font-weight: 400; text-transform: uppercase; color: #bf2222; letter-spacing: 1px; }
-            
-            .modal-visor { display: none; position: fixed; z-index: 1000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.98); align-items: center; justify-content: center; }
-            .modal-imagen { max-width: 90%; max-height: 85%; object-fit: contain; }
-            
-            footer { background-color: #ffffff; color: #bf2222; padding: 40px 20px; text-align: center; border-top: 1px solid #e5e5e5; margin-top: 60px; }
-            .texto-institucional { font-family: ${configuracionMarca.tipoLetra}; font-size: 0.85rem; color: #bf2222; line-height: 1.6; margin: 0; font-weight: 400; opacity: 0.8; }
+            * { box-sizing: border-box; }
+            html, body { 
+                max-width: 100%; 
+                overflow-x: hidden; 
+                font-family: ${configuracionMarca.tipoLetra}, sans-serif; 
+                background: #ffffff; 
+                margin: 0; 
+                padding: 0; 
+                text-align: center; 
+                color: #bf2222; 
+            }
 
-            /* Estilos para los Botones Flotantes Unificados */
-            .botones-flotantes { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 999; }
-            .boton-flotante { width: 50px; height: 50px; border-radius: 50px; display: flex; align-items: center; justify-content: center; color: #ffffff !important; background-color: #bf2222; text-decoration: none; font-size: 22px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: transform 0.2s; }
-            .boton-flotante:hover { transform: scale(1.1); filter: brightness(1.2); }
+            header { 
+                background: #ffffff; 
+                padding: 30px 20px 22px 20px; 
+                border-bottom: 1px solid #ececec; 
+            }
+            .logo-marca { 
+                max-height: 85px; 
+                width: auto; 
+                margin: 0 auto 12px auto; 
+                display: block; 
+            }
+            header h1 { 
+                margin: 0 0 6px 0; 
+                font-size: clamp(1.8rem, 4vw, 2.6rem); 
+                text-transform: uppercase; 
+                letter-spacing: 2px; 
+                color: #bf2222; 
+                font-weight: 900; 
+            }
+            .subtitulo-catalogo { 
+                margin: 0; 
+                color: #666666; 
+                font-size: 0.9rem; 
+                text-transform: uppercase; 
+                letter-spacing: 3px; 
+                font-weight: 600; 
+            }
+            
+            .area-catalogacion { 
+                margin: 24px auto 15px auto; 
+                padding: 0 15px;
+                display: flex; 
+                flex-direction: column; 
+                align-items: center; 
+                gap: 10px; 
+            }
+            .grupo-filtros { 
+                display: flex; 
+                flex-wrap: wrap; 
+                justify-content: center; 
+                align-items: center; 
+                gap: 8px; 
+            }
+            .etiqueta-filtro { 
+                font-weight: 900; 
+                font-size: 0.8rem; 
+                text-transform: uppercase; 
+                letter-spacing: 1px; 
+                color: #bf2222; 
+                margin-right: 4px; 
+            }
+            
+            .filtro-tipo, .filtro-material { 
+                font-family: ${configuracionMarca.tipoLetra}, sans-serif; 
+                background: #ffffff; 
+                border: 1.5px solid #e0e0e0; 
+                padding: 8px 16px; 
+                cursor: pointer; 
+                border-radius: 50px; 
+                font-weight: 600; 
+                font-size: 0.78rem; 
+                transition: all 0.2s ease; 
+                text-transform: uppercase; 
+                color: #444444; 
+                letter-spacing: 0.5px; 
+            }
+            .filtro-tipo:hover, .filtro-material:hover {
+                border-color: #bf2222;
+                color: #bf2222;
+            }
+            .filtro-tipo.seleccionado, .filtro-material.seleccionado { 
+                background: #bf2222; 
+                color: #ffffff; 
+                border-color: #bf2222; 
+                font-weight: 700; 
+                box-shadow: 0 3px 8px rgba(191, 34, 34, 0.25);
+            }
+
+            .contador-resultados {
+                margin-top: 6px;
+                font-size: 0.8rem;
+                color: #666666;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+            }
+            
+            /* Grilla Responsiva: 4 columnas en PC, 2 columnas prolijas en Celular */
+            .grilla-catalogo { 
+                display: grid; 
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+                gap: 20px; 
+                max-width: 1280px; 
+                margin: 20px auto 40px auto; 
+                padding: 0 20px; 
+            }
+            .celda-armazon { 
+                background: #ffffff; 
+                border: 1px solid #eeeeee; 
+                padding: 18px 15px; 
+                text-align: center; 
+                border-radius: 10px; 
+                transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+            .celda-armazon:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+                border-color: #bf2222;
+            }
+            .visor-imagen {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 165px;
+                cursor: zoom-in;
+            }
+            .visor-imagen img { 
+                max-width: 100%; 
+                max-height: 160px; 
+                object-fit: contain; 
+                transition: transform 0.25s ease;
+            }
+            .celda-armazon:hover .visor-imagen img {
+                transform: scale(1.04);
+            }
+            
+            .info-armazon {
+                margin-top: 12px;
+                padding-top: 10px;
+                border-top: 1px solid #f5f5f5;
+            }
+            .especificaciones-armazon { 
+                font-size: 0.82rem; 
+                font-weight: 700; 
+                text-transform: uppercase; 
+                color: #bf2222; 
+                letter-spacing: 0.8px; 
+            }
+            .etiqueta-material {
+                display: inline-block;
+                margin-top: 4px;
+                font-size: 0.7rem;
+                color: #777777;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+                font-weight: 600;
+            }
+            
+            /* Modal Ampliado */
+            .modal-visor { 
+                display: none; 
+                position: fixed; 
+                z-index: 1000; 
+                top: 0; 
+                left: 0; 
+                width: 100%; 
+                height: 100%; 
+                background: rgba(255, 255, 255, 0.97); 
+                align-items: center; 
+                justify-content: center; 
+                padding: 20px;
+            }
+            .modal-contenido {
+                position: relative;
+                max-width: 700px;
+                width: 100%;
+                background: #ffffff;
+                border: 1px solid #eaeaea;
+                border-radius: 12px;
+                padding: 25px 20px;
+                box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            }
+            .cerrar-modal {
+                position: absolute;
+                top: 10px;
+                right: 15px;
+                background: none;
+                border: none;
+                font-size: 2rem;
+                color: #bf2222;
+                cursor: pointer;
+                line-height: 1;
+            }
+            .modal-imagen { 
+                max-width: 100%; 
+                max-height: 60vh; 
+                object-fit: contain; 
+                margin: 10px auto;
+                display: block;
+            }
+            .modal-pie {
+                margin-top: 15px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+            .modal-titulo {
+                font-weight: 900;
+                font-size: 1rem;
+                color: #bf2222;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            .btn-consultar-modal {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: #bf2222;
+                color: #ffffff;
+                text-decoration: none;
+                padding: 10px 22px;
+                border-radius: 50px;
+                font-size: 0.85rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                transition: filter 0.2s;
+            }
+            .btn-consultar-modal:hover {
+                filter: brightness(1.15);
+            }
+            
+            footer { 
+                background-color: #ffffff; 
+                color: #bf2222; 
+                padding: 30px 20px; 
+                text-align: center; 
+                border-top: 1px solid #ececec; 
+                margin-top: 40px; 
+            }
+            .texto-institucional { 
+                font-size: 0.8rem; 
+                color: #666666; 
+                line-height: 1.6; 
+                margin: 0; 
+                font-weight: 400; 
+            }
+
+            .botones-flotantes { 
+                position: fixed; 
+                bottom: 18px; 
+                right: 18px; 
+                display: flex; 
+                flex-direction: column; 
+                gap: 10px; 
+                z-index: 999; 
+            }
+            .boton-flotante { 
+                width: 46px; 
+                height: 46px; 
+                border-radius: 50%; 
+                display: flex; 
+                align-items: center; 
+                justify-content: center; 
+                color: #ffffff !important; 
+                background-color: #bf2222; 
+                text-decoration: none; 
+                font-size: 20px; 
+                box-shadow: 0 4px 10px rgba(0,0,0,0.18); 
+                transition: transform 0.2s; 
+            }
+            .boton-flotante:hover { 
+                transform: scale(1.08); 
+                filter: brightness(1.15); 
+            }
+
+            /* Ajustes específicos para Celular */
+            @media (max-width: 600px) {
+                .grilla-catalogo {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 12px;
+                    padding: 0 12px;
+                }
+                .celda-armazon {
+                    padding: 12px 10px;
+                }
+                .visor-imagen {
+                    height: 120px;
+                }
+                .visor-imagen img {
+                    max-height: 115px;
+                }
+                .filtro-tipo, .filtro-material {
+                    padding: 6px 12px;
+                    font-size: 0.72rem;
+                }
+                .botones-flotantes {
+                    bottom: 12px;
+                    right: 12px;
+                    gap: 8px;
+                }
+                .boton-flotante {
+                    width: 42px;
+                    height: 42px;
+                    font-size: 18px;
+                }
+            }
         `;
 
-        // Sistema de carga del muestrario de armazones
         const contenedor = document.getElementById('contenedor-muestrario');
+        const contadorEl = document.getElementById('contador-resultados');
+
+        function obtenerNombreLimpio(rutaArchivo) {
+            // Convierte "receta/RECETA 76.jpg" en "RECETA 76"
+            return rutaArchivo.split('/').pop().replace(/\.[^/.]+$/, "");
+        }
+
+        function abrirModal(archivo, nombreModelo, material) {
+            document.getElementById('imagenAmpliada').src = archivo;
+            document.getElementById('modalTitulo').textContent = `${nombreModelo} (${material})`;
+            const mensaje = encodeURIComponent(`¡Hola, Óptica Guzmán! Estoy viendo el catálogo y me gustaría consultar por el modelo ${nombreModelo}.`);
+            document.getElementById('modalWhatsapp').href = `https://wa.me/${configuracionMarca.numeroWhatsApp}?text=${mensaje}`;
+            document.getElementById('visorModal').style.display = 'flex';
+        }
+
+        function cerrarModal(evento) {
+            if (evento.target.id === 'visorModal') {
+                document.getElementById('visorModal').style.display = 'none';
+            }
+        }
         
         function renderizarMuestrario(lista) {
             contenedor.innerHTML = "";
-            lista.forEach((item, indice) => {
+            contadorEl.textContent = `Mostrando ${lista.length} ${lista.length === 1 ? 'armazón' : 'armazones'}`;
+
+            if (lista.length === 0) {
+                contenedor.innerHTML = `<p style="grid-column: 1 / -1; color: #666; padding: 30px 0;">No hay modelos disponibles con esa combinación de filtros.</p>`;
+                return;
+            }
+
+            lista.forEach((item) => {
+                const nombreModelo = obtenerNombreLimpio(item.archivo);
                 const celda = document.createElement('div');
                 celda.className = 'celda-armazon';
-                celda.innerHTML = `<div class="visor-imagen" onclick="document.getElementById('visorModal').style.display='flex';document.getElementById('imagenAmpliada').src='${item.archivo}'"><img src="${item.archivo}"></div><div class="especificaciones-armazon">Modelo ${indice + 1}</div>`;
+                celda.innerHTML = `
+                    <div class="visor-imagen" onclick="abrirModal('${item.archivo}', '${nombreModelo}', '${item.material}')">
+                        <img src="${item.archivo}" alt="${nombreModelo}" loading="lazy">
+                    </div>
+                    <div class="info-armazon">
+                        <div class="especificaciones-armazon">${nombreModelo}</div>
+                        <div class="etiqueta-material">${item.material}</div>
+                    </div>
+                `;
                 contenedor.appendChild(celda);
             });
         }
 
-        // Lógica de Filtrado Inteligente Combinado
         let tipoSeleccionado = 'todos';
         let materialSeleccionado = 'todos';
 
@@ -129,7 +456,6 @@
             aplicarFiltrosCombinados();
         }
 
-        // Carga inicial de todo el catálogo
         renderizarMuestrario(todosLosArmazones);
     </script>
 </body>
